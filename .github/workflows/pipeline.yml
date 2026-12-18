@@ -21,7 +21,7 @@ jobs:
         with:
           script: |
             const ok = '${{ needs.build.result }}' === 'success';
-            const r = context.repo
+            const r = context.repo;
             const url = context.serverUrl + '/'  r.owner + '/' + r.repo + '/actions/runs/' + context.runId;
             const { data } = await github.rest.issues.listForRepo({ ...r, state: 'open', labels: 'ci-failure'});
             const i = data[0]
